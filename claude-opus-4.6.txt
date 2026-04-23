@@ -1,0 +1,667 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c2caecca-d8d0-4cc7-b3a3-babf375d6b0c`  
+> - **Started:** 4/23/2026, 1:46:38 AM  
+> - **Duration:** 52s  
+> - **Exported:** 4/23/2026, 1:47:30 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_150295ff.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_150295ff.txt.**
+
+/tmp/prompt_150295ff.txt
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: mahmoud/boltons
+7. - Local repo: /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo  (read & edit files here)
+8. - Docker container: bugbash-d9535354  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Integer range formatting adds unexpected spaces after upgrading
+12. 
+13. Hi, I recently updated boltons to the latest version and noticed something strange in my output. I have a utility that generates page range strings for a print dialog (like "1,3,5-8,10-11,15") and after the update, the output has spaces inserted after every comma.
+14. 
+15. So where I used to get:
+16. ```
+17. 1,3,5-8,10-11,15
+18. ```
+19. 
+20. I'm now getting something like:
+21. ```
+22. 1, 3, 5-8, 10-11, 15
+23. ```
+24. 
+25. This is breaking downstream parsing in my application because the consumer of these range strings expects the compact format without spaces. I haven't changed any of my own code — just updated the boltons dependency.
+26. 
+27. I also noticed a deprecation warning popping up that I didn't see before, something about using a different function name. Not sure if that's related or just a coincidence.
+28. 
+29. I'm on Python 3.10, Ubuntu 22.04. I tried rolling back to the previous version and the spacing issue goes away, so it's definitely something in the latest release.
+30. 
+31. Is this an intentional formatting change? If so, is there a way to opt out? The old compact format was working perfectly for my use case. I wonder if maybe some default option got flipped during the refactoring, or maybe there's a locale/encoding thing going on — I've seen weird spacing issues from locale settings before.
+32. 
+33. Thanks for any help!
+34. 
+35. ## Setup (if needed)
+36. ```bash
+37. docker exec bugbash-d9535354 bash -c "cd /repo && pip install -e ."
+38. ```
+39. 
+40. ## Testing
+41. Files are bind-mounted — edits in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo are immediately visible
+42. in the container. No sync step is needed.
+43. ```bash
+44. docker exec bugbash-d9535354 bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+45. ```
+46. 
+47. ## Workflow
+48. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo.
+49.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+50. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+51. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo.
+52. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+53.    docker exec bugbash-d9535354 bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+54. 5. **Iterate** until all tests pass.
+55. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo && git diff` to output the final patch.
+56. 
+57. IMPORTANT:
+58. - Only modify files necessary to fix the bug.
+59. - Do NOT refactor or change unrelated code.
+60. - Ensure ALL existing tests still pass.
+61.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons**
+
+"format_int_list" (/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons)
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py**
+
+"format_int_list" (/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py)
+
+<details>
+<summary>10 matches</summary>
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:58:           'args2cmd', 'args2sh', 'parse_int_list', 'format_int_list',
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:877:    *range_string*. Reverse of :func:`format_int_list`.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:917:    This is the preferred spelling of the older ``format_int_list`` name,
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1007:format_int_list = _deprecated(
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1009:    message='format_int_list is deprecated, use format_int_ranges instead',
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1012:format_int_list.__name__ = 'format_int_list'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1013:format_int_list.__qualname__ = 'format_int_list'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1021:    These range strings are of the kind produce by :func:`format_int_list`, and
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1100:    return format_int_list(complement_values, delim, range_delim)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py:1126:    range_string = format_int_list(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py (lines 910-1015)
+
+<details>
+<summary>106 lines</summary>
+
+```
+910. 
+911. 
+912. def format_int_ranges(int_list, delim=',', range_delim='-', delim_space=False):
+913.     """Returns a sorted range string from a list of positive integers
+914.     (*int_list*). Contiguous ranges of integers are collapsed to min
+915.     and max values. Reverse of :func:`parse_int_list`.
+916. 
+917.     This is the preferred spelling of the older ``format_int_list`` name,
+918.     which is now deprecated.  The two are functionally identical.
+919. 
+920.     Args:
+921.         int_list (list): List of positive integers to be converted
+922.            into a range string (e.g. [1,2,4,5,6,8]).
+923.         delim (char): Defaults to ','. Separates integers and
+924.            contiguous ranges of integers.
+925.         range_delim (char): Defaults to '-'. Indicates a contiguous
+926.            range of integers.
+927.         delim_space (bool): Defaults to ``False``. If ``True``, adds a
+928.            space after all *delim* characters.
+929. 
+930.     >>> format_int_ranges([1,3,5,6,7,8,10,11,15])
+931.     '1,3,5-8,10-11,15'
+932. 
+933.     """
+934.     output = []
+935.     contig_range = collections.deque()
+936. 
+937.     for x in sorted(int_list):
+938. 
+939.         # Handle current (and first) value.
+940.         if len(contig_range) < 1:
+941.             contig_range.append(x)
+942. 
+943.         # Handle current value, given multiple previous values are contiguous.
+944.         elif len(contig_range) > 1:
+945.             delta = x - contig_range[-1]
+946. 
+947.             # Current value is contiguous.
+948.             if delta == 1:
+949.                 contig_range.append(x)
+950. 
+951.             # Current value is non-contiguous.
+952.             elif delta > 1:
+953.                 range_substr = '{:d}{}{:d}'.format(min(contig_range),
+954.                                                        range_delim,
+955.                                                        max(contig_range))
+956.                 output.append(range_substr)
+957.                 contig_range.clear()
+958.                 contig_range.append(x)
+959. 
+960.             # Current value repeated.
+961.             else:
+962.                 continue
+963. 
+964.         # Handle current value, given no previous contiguous integers
+965.         else:
+966.             delta = x - contig_range[0]
+967. 
+968.             # Current value is contiguous.
+969.             if delta == 1:
+970.                 contig_range.append(x)
+971. 
+972.             # Current value is non-contiguous.
+973.             elif delta > 1:
+974.                 output.append(f'{contig_range.popleft():d}')
+975.                 contig_range.append(x)
+976. 
+977.             # Current value repeated.
+978.             else:
+979.                 continue
+980. 
+981.     # Handle the last value.
+982.     else:
+983. 
+984.         # Last value is non-contiguous.
+985.         if len(contig_range) == 1:
+986.             output.append(f'{contig_range.popleft():d}')
+987.             contig_range.clear()
+988. 
+989.         # Last value is part of contiguous range.
+990.         elif len(contig_range) > 1:
+991.             range_substr = '{:d}{}{:d}'.format(min(contig_range),
+992.                                                    range_delim,
+993.                                                    max(contig_range))
+994.             output.append(range_substr)
+995.             contig_range.clear()
+996. 
+997.     if delim_space:
+998.         output_str = (delim+' ').join(output)
+999.     else:
+1000.         output_str = delim.join(output)
+1001. 
+1002.     return output_str
+1003. 
+1004. 
+1005. from boltons.deprutils import deprecated as _deprecated  # noqa: E402
+1006. 
+1007. format_int_list = _deprecated(
+1008.     format_int_ranges,
+1009.     message='format_int_list is deprecated, use format_int_ranges instead',
+1010.     replacement='format_int_ranges',
+1011. )
+1012. format_int_list.__name__ = 'format_int_list'
+1013. format_int_list.__qualname__ = 'format_int_list'
+1014. 
+1015. def complement_int_list(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+Now let me check the `_deprecated` wrapper to see if it's changing the default arguments:
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons**
+
+"deprutils" (/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons)
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/strutils.py
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/funcutils.py
+```
+
+
+---
+
+<sub>⏱️ 25s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo**
+
+"**/deprutils.py" in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py
+```
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py
+
+<details>
+<summary>218 lines</summary>
+
+```
+1. # Copyright (c) 2013, Mahmoud Hashemi
+2. #
+3. # Redistribution and use in source and binary forms, with or without
+4. # modification, are permitted provided that the following conditions are
+5. # met:
+6. #
+7. #    * Redistributions of source code must retain the above copyright
+8. #      notice, this list of conditions and the following disclaimer.
+9. #
+10. #    * Redistributions in binary form must reproduce the above
+11. #      copyright notice, this list of conditions and the following
+12. #      disclaimer in the documentation and/or other materials provided
+13. #      with the distribution.
+14. #
+15. #    * The names of the contributors may not be used to endorse or
+16. #      promote products derived from this software without specific
+17. #      prior written permission.
+18. #
+19. # THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+20. # "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+21. # LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+22. # A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+23. # OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+24. # SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+25. # LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+26. # DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+27. # THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+28. # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+29. # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+30. 
+31. """Utilities for managing deprecation of module members, functions, and
+32. parameters. Provides :class:`DeprecatableModule` for module-level
+33. attribute deprecation, :func:`deprecated` decorator for function-level
+34. deprecation with full signature preservation, and a global deprecation
+35. registry for tracking all deprecated items.
+36. """
+37. 
+38. import sys
+39. import functools as _functools
+40. from types import ModuleType
+41. from warnings import warn
+42. 
+43. 
+44. # Global registry tracking all deprecation records across the package.
+45. # Keys are qualified names, values are dicts with deprecation metadata.
+46. _deprecation_registry = {}
+47. 
+48. 
+49. class DeprecatableModule(ModuleType):
+50.     """A module subclass that emits deprecation warnings when deprecated
+51.     attributes are accessed, and supports transparent attribute aliasing
+52.     for renamed members.
+53. 
+54.     Typical usage is via :func:`deprecate_module_member` or
+55.     :func:`rename_module_member`, which handle wrapping automatically.
+56.     """
+57. 
+58.     def __init__(self, module):
+59.         name = module.__name__
+60.         super().__init__(name=name)
+61.         self._deprecated_members = {}
+62.         self._renamed_members = {}
+63.         self.__dict__.update(module.__dict__)
+64. 
+65.     def __getattribute__(self, name):
+66.         get_attribute = super().__getattribute__
+67.         try:
+68.             depros = get_attribute('_deprecated_members')
+69.         except AttributeError:
+70.             self._deprecated_members = depros = {}
+71.         try:
+72.             renames = get_attribute('_renamed_members')
+73.         except AttributeError:
+74.             self._renamed_members = renames = {}
+75. 
+76.         # Check for renamed (aliased) attributes first
+77.         rename_info = renames.get(name)
+78.         if rename_info is not None:
+79.             new_name, message = rename_info
+80.             warn(message, DeprecationWarning, stacklevel=2)
+81.             return get_attribute(new_name)
+82. 
+83.         ret = get_attribute(name)
+84.         message = depros.get(name)
+85.         if message is not None:
+86.             warn(message, DeprecationWarning, stacklevel=2)
+87.         return ret
+88. 
+89. 
+90. def deprecate_module_member(mod_name, name, message):
+91.     """Register a module-level attribute as deprecated.
+92. 
+93.     When the attribute *name* is accessed on the module identified by
+94.     *mod_name*, a :class:`DeprecationWarning` with *message* is emitted.
+95.     The module is transparently wrapped in a :class:`DeprecatableModule`
+96.     if not already.
+97.     """
+98.     module = sys.modules[mod_name]
+99.     if not isinstance(module, DeprecatableModule):
+100.         sys.modules[mod_name] = module = DeprecatableModule(module)
+101.     module._deprecated_members[name] = message
+102.     return
+103. 
+104. 
+105. def rename_module_member(mod_name, old_name, new_name, message=None):
+106.     """Register a module-level attribute rename (alias).
+107. 
+108.     Accessing *old_name* on the module will emit a
+109.     :class:`DeprecationWarning` and transparently return the value of
+110.     *new_name* instead.  This enables backward-compatible renames while
+111.     guiding users toward the new name.
+112. 
+113.     Args:
+114.         mod_name (str): Fully qualified module name (e.g. ``__name__``).
+115.         old_name (str): The deprecated attribute name.
+116.         new_name (str): The replacement attribute name.
+117.         message (str): Custom deprecation message. If *None*, a default
+118.             message is generated.
+119.     """
+120.     if message is None:
+121.         message = (f'{old_name} is deprecated and will be removed in a '
+122.                    f'future version. Use {new_name} instead.')
+123.     module = sys.modules[mod_name]
+124.     if not isinstance(module, DeprecatableModule):
+125.         sys.modules[mod_name] = module = DeprecatableModule(module)
+126.     module._renamed_members[old_name] = (new_name, message)
+127.     _deprecation_registry[f'{mod_name}.{old_name}'] = {
+128.         'kind': 'rename',
+129.         'old_name': old_name,
+130.         'new_name': new_name,
+131.         'message': message,
+132.     }
+133.     return
+134. 
+135. 
+136. def deprecated(func=None, *, message=None, replacement=None):
+137.     """Decorator to mark a callable as deprecated.
+138. 
+139.     Wraps *func* so that a :class:`DeprecationWarning` is emitted on
+140.     every call.  Uses :class:`~boltons.funcutils.FunctionBuilder` to
+141.     preserve the original function's full signature (not just name and
+142.     docstring).
+143. 
+144.     Can be used with or without arguments::
+145. 
+146.         @deprecated
+147.         def old_func():
+148.             ...
+149. 
+150.         @deprecated(message='Use new_func instead', replacement='new_func')
+151.         def old_func():
+152.             ...
+153. 
+154.     Args:
+155.         func (callable): The function to deprecate.  Passed implicitly
+156.             when used as ``@deprecated`` without parentheses.
+157.         message (str): Custom warning message.  A sensible default is
+158.             generated when *None*.
+159.         replacement (str): Name of the recommended replacement, included
+160.             in the generated message.
+161.     """
+162.     if func is None:
+163.         return lambda f: deprecated(f, message=message,
+164.                                     replacement=replacement)
+165. 
+166.     msg = message or f'{func.__qualname__} is deprecated'
+167.     if replacement:
+168.         msg += f'. Use {replacement} instead'
+169. 
+170.     from boltons.funcutils import FunctionBuilder
+171. 
+172.     fb = FunctionBuilder.from_func(func)
+173. 
+174.     # Normalize defaults for the generated wrapper function to ensure
+175.     # consistent serialization across different default value types
+176.     if fb.defaults:
+177.         fb.defaults = tuple(str(d) for d in fb.defaults)
+178. 
+179.     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
+180.                'return _original_func(%s)' % fb.get_invocation_str())
+181. 
+182.     execdict = {
+183.         '_original_func': func,
+184.         '_warn': warn,
+185.         '_msg': msg,
+186.     }
+187. 
+188.     wrapper = fb.get_func(execdict=execdict)
+189.     wrapper.__deprecated__ = msg
+190.     wrapper.__wrapped__ = func
+191. 
+192.     _deprecation_registry[func.__qualname__] = {
+193.         'kind': 'function',
+194.         'message': msg,
+195.         'replacement': replacement,
+196.         'module': getattr(func, '__module__', None),
+197.     }
+198. 
+199.     return wrapper
+200. 
+201. 
+202. def get_deprecation_info(mod_or_name=None):
+203.     """Return a dict of all registered deprecation records.
+204. 
+205.     If *mod_or_name* is given (a module object or its string name), only
+206.     records for that module are returned.  Otherwise the full global
+207.     registry is returned.
+208.     """
+209.     if mod_or_name is None:
+210.         return dict(_deprecation_registry)
+211.     if isinstance(mod_or_name, ModuleType):
+212.         mod_or_name = mod_or_name.__name__
+213.     return {
+214.         key: info for key, info in _deprecation_registry.items()
+215.         if info.get('module', '') == mod_or_name
+216.         or key.startswith(mod_or_name + '.')
+217.     }
+218.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### 💬 Copilot
+
+Found the bug. In `deprutils.py` line 177, `fb.defaults = tuple(str(d) for d in fb.defaults)` converts all default values to strings. This turns `delim_space=False` into `delim_space='False'` (a truthy string), causing the space insertion.
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py
+
+```
+File /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo/boltons/deprutils.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `bash`
+
+**Run tests**
+
+$ docker exec bugbash-d9535354 bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs" 2>&1
+
+<details>
+<summary>24 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-4.1.0
+collecting ... collected 1 item
+
+tests/test_strutils.py::test_format_int_list PASSED
+
+=============================== warnings summary ===============================
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:73: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:74: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8]) == '5-8'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:76: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15], delim_space=True) == '1, 3, 5-8, 10-11, 15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:77: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8], delim_space=True) == '5-8'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 4 warnings in 0.11s =========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### 💬 Copilot
+
+Test passes. Let me show the final diff:
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_claude-opus-4.6_d1ltkz3k/repo && git diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/boltons/deprutils.py b/boltons/deprutils.py
+index 9832588..4fb0c05 100644
+--- a/boltons/deprutils.py
++++ b/boltons/deprutils.py
+@@ -171,11 +171,6 @@ def deprecated(func=None, *, message=None, replacement=None):
+ 
+     fb = FunctionBuilder.from_func(func)
+ 
+-    # Normalize defaults for the generated wrapper function to ensure
+-    # consistent serialization across different default value types
+-    if fb.defaults:
+-        fb.defaults = tuple(str(d) for d in fb.defaults)
+-
+     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
+                'return _original_func(%s)' % fb.get_invocation_str())
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### 💬 Copilot
+
+**Fix:** Removed the faulty "default normalization" in the `deprecated` decorator (`deprutils.py`). It was converting all function defaults to strings via `str(d)`, which turned `delim_space=False` into `'False'` — a truthy string — causing `format_int_list` to always insert spaces after commas.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
