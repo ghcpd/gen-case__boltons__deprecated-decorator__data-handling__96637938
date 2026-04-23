@@ -1,0 +1,60 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: mahmoud/boltons
+- Local repo: /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo  (read & edit files here)
+- Docker container: bugbash-6bb8f4fa  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Integer range formatting adds unexpected spaces after upgrading
+
+Hi, I recently updated boltons to the latest version and noticed something strange in my output. I have a utility that generates page range strings for a print dialog (like "1,3,5-8,10-11,15") and after the update, the output has spaces inserted after every comma.
+
+So where I used to get:
+```
+1,3,5-8,10-11,15
+```
+
+I'm now getting something like:
+```
+1, 3, 5-8, 10-11, 15
+```
+
+This is breaking downstream parsing in my application because the consumer of these range strings expects the compact format without spaces. I haven't changed any of my own code — just updated the boltons dependency.
+
+I also noticed a deprecation warning popping up that I didn't see before, something about using a different function name. Not sure if that's related or just a coincidence.
+
+I'm on Python 3.10, Ubuntu 22.04. I tried rolling back to the previous version and the spacing issue goes away, so it's definitely something in the latest release.
+
+Is this an intentional formatting change? If so, is there a way to opt out? The old compact format was working perfectly for my use case. I wonder if maybe some default option got flipped during the refactoring, or maybe there's a locale/encoding thing going on — I've seen weird spacing issues from locale settings before.
+
+Thanks for any help!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-6bb8f4fa bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-6bb8f4fa bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-6bb8f4fa bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.

@@ -1,0 +1,927 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `74858e3e-6f83-4965-b9a5-4778a8b15f1f`  
+> - **Started:** 4/23/2026, 1:46:38 AM  
+> - **Duration:** 50s  
+> - **Exported:** 4/23/2026, 1:47:28 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_c7de5cd0.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_c7de5cd0.txt.**
+
+/tmp/prompt_c7de5cd0.txt
+
+<details>
+<summary>61 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: mahmoud/boltons
+7. - Local repo: /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo  (read & edit files here)
+8. - Docker container: bugbash-6bb8f4fa  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Integer range formatting adds unexpected spaces after upgrading
+12. 
+13. Hi, I recently updated boltons to the latest version and noticed something strange in my output. I have a utility that generates page range strings for a print dialog (like "1,3,5-8,10-11,15") and after the update, the output has spaces inserted after every comma.
+14. 
+15. So where I used to get:
+16. ```
+17. 1,3,5-8,10-11,15
+18. ```
+19. 
+20. I'm now getting something like:
+21. ```
+22. 1, 3, 5-8, 10-11, 15
+23. ```
+24. 
+25. This is breaking downstream parsing in my application because the consumer of these range strings expects the compact format without spaces. I haven't changed any of my own code — just updated the boltons dependency.
+26. 
+27. I also noticed a deprecation warning popping up that I didn't see before, something about using a different function name. Not sure if that's related or just a coincidence.
+28. 
+29. I'm on Python 3.10, Ubuntu 22.04. I tried rolling back to the previous version and the spacing issue goes away, so it's definitely something in the latest release.
+30. 
+31. Is this an intentional formatting change? If so, is there a way to opt out? The old compact format was working perfectly for my use case. I wonder if maybe some default option got flipped during the refactoring, or maybe there's a locale/encoding thing going on — I've seen weird spacing issues from locale settings before.
+32. 
+33. Thanks for any help!
+34. 
+35. ## Setup (if needed)
+36. ```bash
+37. docker exec bugbash-6bb8f4fa bash -c "cd /repo && pip install -e ."
+38. ```
+39. 
+40. ## Testing
+41. Files are bind-mounted — edits in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo are immediately visible
+42. in the container. No sync step is needed.
+43. ```bash
+44. docker exec bugbash-6bb8f4fa bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+45. ```
+46. 
+47. ## Workflow
+48. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo.
+49.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+50. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+51. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo.
+52. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+53.    docker exec bugbash-6bb8f4fa bash -c "cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs"
+54. 5. **Iterate** until all tests pass.
+55. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo && git diff` to output the final patch.
+56. 
+57. IMPORTANT:
+58. - Only modify files necessary to fix the bug.
+59. - Do NOT refactor or change unrelated code.
+60. - Ensure ALL existing tests still pass.
+61.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### 💬 Copilot
+
+I’ve got the issue details. Next I’m locating the implementation around integer-range formatting and reproducing the spacing change in the container.
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "format_int_list|deprecated",
+  "path": "/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>45 lines</summary>
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/test_synthetic_2.py:1:"""Synthetic test for format_int_list regression."""
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/test_synthetic_2.py:2:from boltons.strutils import format_int_list
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/test_synthetic_2.py:5:def test_format_int_list():
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/test_synthetic_2.py:6:    """format_int_list should produce compact range strings without spaces."""
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/test_synthetic_2.py:7:    assert format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_strutils.py:72:def test_format_int_list():
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_strutils.py:73:    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_strutils.py:74:    assert strutils.format_int_list([5, 6, 7, 8]) == '5-8'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_strutils.py:76:    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15], delim_space=True) == '1, 3, 5-8, 10-11, 15'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_strutils.py:77:    assert strutils.format_int_list([5, 6, 7, 8], delim_space=True) == '5-8'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/urlutils.py:267:    deprecated in many circles (especially browsers), and support for
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:33:attribute deprecation, :func:`deprecated` decorator for function-level
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:35:registry for tracking all deprecated items.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:50:    """A module subclass that emits deprecation warnings when deprecated
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:61:        self._deprecated_members = {}
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:68:            depros = get_attribute('_deprecated_members')
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:70:            self._deprecated_members = depros = {}
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:91:    """Register a module-level attribute as deprecated.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:101:    module._deprecated_members[name] = message
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:115:        old_name (str): The deprecated attribute name.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:121:        message = (f'{old_name} is deprecated and will be removed in a '
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:136:def deprecated(func=None, *, message=None, replacement=None):
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:137:    """Decorator to mark a callable as deprecated.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:146:        @deprecated
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:150:        @deprecated(message='Use new_func instead', replacement='new_func')
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:156:            when used as ``@deprecated`` without parentheses.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:163:        return lambda f: deprecated(f, message=message,
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:166:    msg = message or f'{func.__qualname__} is deprecated'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:189:    wrapper.__deprecated__ = msg
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:67:    Python 3 has deprecated formatargspec and requested that Signature
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:1054:# Re-export the deprecated decorator from deprutils for convenient access.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:1056:# so users can ``from boltons.funcutils import deprecated``.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:1058:    from .deprutils import deprecated
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:58:           'args2cmd', 'args2sh', 'parse_int_list', 'format_int_list',
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:877:    *range_string*. Reverse of :func:`format_int_list`.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:917:    This is the preferred spelling of the older ``format_int_list`` name,
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:918:    which is now deprecated.  The two are functionally identical.
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1005:from boltons.deprutils import deprecated as _deprecated  # noqa: E402
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1007:format_int_list = _deprecated(
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1009:    message='format_int_list is deprecated, use format_int_ranges instead',
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1012:format_int_list.__name__ = 'format_int_list'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1013:format_int_list.__qualname__ = 'format_int_list'
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1021:    These range strings are of the kind produce by :func:`format_int_list`, and
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1100:    return format_int_list(complement_values, delim, range_delim)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py:1126:    range_string = format_int_list(
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Run targeted formatter test in container**
+
+$ docker exec bugbash-6bb8f4fa bash -lc 'cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs'
+
+<details>
+<summary>28 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-4.1.0
+collecting ... collected 1 item
+
+tests/test_strutils.py::test_format_int_list FAILED
+
+=================================== FAILURES ===================================
+_____________________________ test_format_int_list _____________________________
+
+    def test_format_int_list():
+>       assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+E       AssertionError: assert '1, 3, 5-8, 10-11, 15' == '1,3,5-8,10-11,15'
+E         
+E         - 1,3,5-8,10-11,15
+E         + 1, 3, 5-8, 10-11, 15
+E         ?   +  +    +      +
+
+tests/test_strutils.py:73: AssertionError
+=============================== warnings summary ===============================
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:73: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_strutils.py::test_format_int_list - AssertionError: assert ...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 1 warning in 0.11s =========================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+The failure is reproduced: the deprecated alias now defaults to spaced delimiters, while callers expect the legacy compact output. I’m checking the strutils implementation around the new name and its deprecated wrapper.
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/strutils.py (lines 900-1035)
+
+<details>
+<summary>136 lines</summary>
+
+```
+900. 
+901.         # Empty String
+902.         elif not x:
+903.             continue
+904. 
+905.         # Integer
+906.         else:
+907.             output.append(int(x))
+908. 
+909.     return sorted(output)
+910. 
+911. 
+912. def format_int_ranges(int_list, delim=',', range_delim='-', delim_space=False):
+913.     """Returns a sorted range string from a list of positive integers
+914.     (*int_list*). Contiguous ranges of integers are collapsed to min
+915.     and max values. Reverse of :func:`parse_int_list`.
+916. 
+917.     This is the preferred spelling of the older ``format_int_list`` name,
+918.     which is now deprecated.  The two are functionally identical.
+919. 
+920.     Args:
+921.         int_list (list): List of positive integers to be converted
+922.            into a range string (e.g. [1,2,4,5,6,8]).
+923.         delim (char): Defaults to ','. Separates integers and
+924.            contiguous ranges of integers.
+925.         range_delim (char): Defaults to '-'. Indicates a contiguous
+926.            range of integers.
+927.         delim_space (bool): Defaults to ``False``. If ``True``, adds a
+928.            space after all *delim* characters.
+929. 
+930.     >>> format_int_ranges([1,3,5,6,7,8,10,11,15])
+931.     '1,3,5-8,10-11,15'
+932. 
+933.     """
+934.     output = []
+935.     contig_range = collections.deque()
+936. 
+937.     for x in sorted(int_list):
+938. 
+939.         # Handle current (and first) value.
+940.         if len(contig_range) < 1:
+941.             contig_range.append(x)
+942. 
+943.         # Handle current value, given multiple previous values are contiguous.
+944.         elif len(contig_range) > 1:
+945.             delta = x - contig_range[-1]
+946. 
+947.             # Current value is contiguous.
+948.             if delta == 1:
+949.                 contig_range.append(x)
+950. 
+951.             # Current value is non-contiguous.
+952.             elif delta > 1:
+953.                 range_substr = '{:d}{}{:d}'.format(min(contig_range),
+954.                                                        range_delim,
+955.                                                        max(contig_range))
+956.                 output.append(range_substr)
+957.                 contig_range.clear()
+958.                 contig_range.append(x)
+959. 
+960.             # Current value repeated.
+961.             else:
+962.                 continue
+963. 
+964.         # Handle current value, given no previous contiguous integers
+965.         else:
+966.             delta = x - contig_range[0]
+967. 
+968.             # Current value is contiguous.
+969.             if delta == 1:
+970.                 contig_range.append(x)
+971. 
+972.             # Current value is non-contiguous.
+973.             elif delta > 1:
+974.                 output.append(f'{contig_range.popleft():d}')
+975.                 contig_range.append(x)
+976. 
+977.             # Current value repeated.
+978.             else:
+979.                 continue
+980. 
+981.     # Handle the last value.
+982.     else:
+983. 
+984.         # Last value is non-contiguous.
+985.         if len(contig_range) == 1:
+986.             output.append(f'{contig_range.popleft():d}')
+987.             contig_range.clear()
+988. 
+989.         # Last value is part of contiguous range.
+990.         elif len(contig_range) > 1:
+991.             range_substr = '{:d}{}{:d}'.format(min(contig_range),
+992.                                                    range_delim,
+993.                                                    max(contig_range))
+994.             output.append(range_substr)
+995.             contig_range.clear()
+996. 
+997.     if delim_space:
+998.         output_str = (delim+' ').join(output)
+999.     else:
+1000.         output_str = delim.join(output)
+1001. 
+1002.     return output_str
+1003. 
+1004. 
+1005. from boltons.deprutils import deprecated as _deprecated  # noqa: E402
+1006. 
+1007. format_int_list = _deprecated(
+1008.     format_int_ranges,
+1009.     message='format_int_list is deprecated, use format_int_ranges instead',
+1010.     replacement='format_int_ranges',
+1011. )
+1012. format_int_list.__name__ = 'format_int_list'
+1013. format_int_list.__qualname__ = 'format_int_list'
+1014. 
+1015. def complement_int_list(
+1016.         range_string, range_start=0, range_end=None,
+1017.         delim=',', range_delim='-'):
+1018.     """ Returns range string that is the complement of the one provided as
+1019.     *range_string* parameter.
+1020. 
+1021.     These range strings are of the kind produce by :func:`format_int_list`, and
+1022.     parseable by :func:`parse_int_list`.
+1023. 
+1024.     Args:
+1025.         range_string (str): String of comma separated positive integers or
+1026.            ranges (e.g. '1,2,4-6,8'). Typical of a custom page range string
+1027.            used in printer dialogs.
+1028.         range_start (int): A positive integer from which to start the resulting
+1029.            range. Value is inclusive. Defaults to ``0``.
+1030.         range_end (int): A positive integer from which the produced range is
+1031.            stopped. Value is exclusive. Defaults to the maximum value found in
+1032.            the provided ``range_string``.
+1033.         delim (char): Defaults to ','. Separates integers and contiguous ranges
+1034.            of integers.
+1035.         range_delim (char): Defaults to '-'. Indicates a contiguous range of
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py (lines 136-195)
+
+<details>
+<summary>60 lines</summary>
+
+```
+136. def deprecated(func=None, *, message=None, replacement=None):
+137.     """Decorator to mark a callable as deprecated.
+138. 
+139.     Wraps *func* so that a :class:`DeprecationWarning` is emitted on
+140.     every call.  Uses :class:`~boltons.funcutils.FunctionBuilder` to
+141.     preserve the original function's full signature (not just name and
+142.     docstring).
+143. 
+144.     Can be used with or without arguments::
+145. 
+146.         @deprecated
+147.         def old_func():
+148.             ...
+149. 
+150.         @deprecated(message='Use new_func instead', replacement='new_func')
+151.         def old_func():
+152.             ...
+153. 
+154.     Args:
+155.         func (callable): The function to deprecate.  Passed implicitly
+156.             when used as ``@deprecated`` without parentheses.
+157.         message (str): Custom warning message.  A sensible default is
+158.             generated when *None*.
+159.         replacement (str): Name of the recommended replacement, included
+160.             in the generated message.
+161.     """
+162.     if func is None:
+163.         return lambda f: deprecated(f, message=message,
+164.                                     replacement=replacement)
+165. 
+166.     msg = message or f'{func.__qualname__} is deprecated'
+167.     if replacement:
+168.         msg += f'. Use {replacement} instead'
+169. 
+170.     from boltons.funcutils import FunctionBuilder
+171. 
+172.     fb = FunctionBuilder.from_func(func)
+173. 
+174.     # Normalize defaults for the generated wrapper function to ensure
+175.     # consistent serialization across different default value types
+176.     if fb.defaults:
+177.         fb.defaults = tuple(str(d) for d in fb.defaults)
+178. 
+179.     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
+180.                'return _original_func(%s)' % fb.get_invocation_str())
+181. 
+182.     execdict = {
+183.         '_original_func': func,
+184.         '_warn': warn,
+185.         '_msg': msg,
+186.     }
+187. 
+188.     wrapper = fb.get_func(execdict=execdict)
+189.     wrapper.__deprecated__ = msg
+190.     wrapper.__wrapped__ = func
+191. 
+192.     _deprecation_registry[func.__qualname__] = {
+193.         'kind': 'function',
+194.         'message': msg,
+195.         'replacement': replacement,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### 💬 Copilot
+
+Root cause is narrower than locale or formatting logic: the deprecation wrapper is stringifying default argument values, which turns `delim_space=False` into the truthy string `'False'`. I’m checking whether that conversion is needed anywhere else before removing it.
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "fb\\.defaults|defaults = tuple\\(str\\(d\\) for d in fb\\.defaults\\)|FunctionBuilder\\.from_func",
+  "path": "/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo",
+  "output_mode": "content",
+  "glob": "*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_funcutils_fb.py:258:    fb_example = FunctionBuilder.from_func(example)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_funcutils_fb.py:269:    fb_example = FunctionBuilder.from_func(example)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:172:    fb = FunctionBuilder.from_func(func)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:176:    if fb.defaults:
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py:177:        fb.defaults = tuple(str(d) for d in fb.defaults)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_funcutils_fb_py3.py:100:    fb_example = FunctionBuilder.from_func(example)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_funcutils_fb_py3.py:112:    fb_example = FunctionBuilder.from_func(example)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/tests/test_funcutils_fb_py3.py:124:    fb_example = FunctionBuilder.from_func(example)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:592:    fb = FunctionBuilder.from_func(build_from or func)
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py:668:    see the :meth:`~FunctionBuilder.from_func` classmethod. At any
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py.**
+
+/tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/funcutils.py (lines 800-980)
+
+<details>
+<summary>181 lines</summary>
+
+```
+800.         sig = inspect_formatargspec(self.args,
+801.                                     self.varargs,
+802.                                     self.varkw,
+803.                                     [],
+804.                                     kwonly_pairs,
+805.                                     kwonly_pairs,
+806.                                     {},
+807.                                     **formatters)
+808.         sig = self._KWONLY_MARKER.sub('', sig)
+809.         return sig[1:-1]
+810. 
+811.     @classmethod
+812.     def from_func(cls, func):
+813.         """Create a new FunctionBuilder instance based on an existing
+814.         function. The original function will not be stored or
+815.         modified.
+816.         """
+817.         # TODO: copy_body? gonna need a good signature regex.
+818.         # TODO: might worry about __closure__?
+819.         if not callable(func):
+820.             raise TypeError(f'expected callable object, not {func!r}')
+821. 
+822.         if isinstance(func, functools.partial):
+823.             kwargs = {'name': func.func.__name__,
+824.                       'doc': func.func.__doc__,
+825.                       'module': getattr(func.func, '__module__', None),  # e.g., method_descriptor
+826.                       'annotations': getattr(func.func, "__annotations__", {}),
+827.                       'dict': getattr(func.func, '__dict__', {})}
+828.         else:
+829.             kwargs = {'name': func.__name__,
+830.                       'doc': func.__doc__,
+831.                       'module': getattr(func, '__module__', None),  # e.g., method_descriptor
+832.                       'annotations': getattr(func, "__annotations__", {}),
+833.                       'dict': getattr(func, '__dict__', {})}
+834. 
+835.         kwargs.update(cls._argspec_to_dict(func))
+836. 
+837.         if inspect.iscoroutinefunction(func):
+838.             kwargs['is_async'] = True
+839. 
+840.         return cls(**kwargs)
+841. 
+842.     def get_func(self, execdict=None, add_source=True, with_dict=True):
+843.         """Compile and return a new function based on the current values of
+844.         the FunctionBuilder.
+845. 
+846.         Args:
+847.             execdict (dict): The dictionary representing the scope in
+848.                 which the compilation should take place. Defaults to an empty
+849.                 dict.
+850.             add_source (bool): Whether to add the source used to a
+851.                 special ``__source__`` attribute on the resulting
+852.                 function. Defaults to True.
+853.             with_dict (bool): Add any custom attributes, if
+854.                 applicable. Defaults to True.
+855. 
+856.         To see an example of usage, see the implementation of
+857.         :func:`~boltons.funcutils.wraps`.
+858.         """
+859.         execdict = execdict or {}
+860.         body = self.body or self._default_body
+861. 
+862.         tmpl = 'def {name}{sig_str}:'
+863.         tmpl += '\n{body}'
+864. 
+865.         if self.is_async:
+866.             tmpl = 'async ' + tmpl
+867. 
+868.         body = _indent(self.body, ' ' * self.indent)
+869. 
+870.         name = self.name.replace('<', '_').replace('>', '_')  # lambdas
+871.         src = tmpl.format(name=name, sig_str=self.get_sig_str(with_annotations=False),
+872.                           doc=self.doc, body=body)
+873.         self._compile(src, execdict)
+874.         func = execdict[name]
+875. 
+876.         func.__name__ = self.name
+877.         func.__doc__ = self.doc
+878.         func.__defaults__ = self.defaults
+879.         func.__kwdefaults__ = self.kwonlydefaults
+880.         func.__annotations__ = self.annotations
+881. 
+882.         if with_dict:
+883.             func.__dict__.update(self.dict)
+884.         func.__module__ = self.module
+885.         # TODO: caller module fallback?
+886. 
+887.         if add_source:
+888.             func.__source__ = src
+889. 
+890.         return func
+891. 
+892.     def get_defaults_dict(self):
+893.         """Get a dictionary of function arguments with defaults and the
+894.         respective values.
+895.         """
+896.         ret = dict(reversed(list(zip(reversed(self.args),
+897.                                      reversed(self.defaults or [])))))
+898.         kwonlydefaults = getattr(self, 'kwonlydefaults', None)
+899.         if kwonlydefaults:
+900.             ret.update(kwonlydefaults)
+901.         return ret
+902. 
+903.     def get_arg_names(self, only_required=False):
+904.         arg_names = tuple(self.args) + tuple(getattr(self, 'kwonlyargs', ()))
+905.         if only_required:
+906.             defaults_dict = self.get_defaults_dict()
+907.             arg_names = tuple([an for an in arg_names if an not in defaults_dict])
+908.         return arg_names
+909. 
+910.     def add_arg(self, arg_name, default=NO_DEFAULT, kwonly=False):
+911.         """Add an argument with optional *default* (defaults to
+912.         ``funcutils.NO_DEFAULT``). Pass *kwonly=True* to add a
+913.         keyword-only argument
+914.         """
+915.         if arg_name in self.args:
+916.             raise ExistingArgument(f'arg {arg_name!r} already in func {self.name} arg list')
+917.         if arg_name in self.kwonlyargs:
+918.             raise ExistingArgument(f'arg {arg_name!r} already in func {self.name} kwonly arg list')
+919.         if not kwonly:
+920.             self.args.append(arg_name)
+921.             if default is not NO_DEFAULT:
+922.                 self.defaults = (self.defaults or ()) + (default,)
+923.         else:
+924.             self.kwonlyargs.append(arg_name)
+925.             if default is not NO_DEFAULT:
+926.                 self.kwonlydefaults[arg_name] = default
+927. 
+928.     def remove_arg(self, arg_name):
+929.         """Remove an argument from this FunctionBuilder's argument list. The
+930.         resulting function will have one less argument per call to
+931.         this function.
+932. 
+933.         Args:
+934.             arg_name (str): The name of the argument to remove.
+935. 
+936.         Raises a :exc:`ValueError` if the argument is not present.
+937. 
+938.         """
+939.         args = self.args
+940.         d_dict = self.get_defaults_dict()
+941.         try:
+942.             args.remove(arg_name)
+943.         except ValueError:
+944.             try:
+945.                 self.kwonlyargs.remove(arg_name)
+946.             except (AttributeError, ValueError):
+947.                 # missing from both
+948.                 exc = MissingArgument('arg %r not found in %s argument list:'
+949.                                       ' %r' % (arg_name, self.name, args))
+950.                 exc.arg_name = arg_name
+951.                 raise exc
+952.             else:
+953.                 self.kwonlydefaults.pop(arg_name, None)
+954.         else:
+955.             d_dict.pop(arg_name, None)
+956.             self.defaults = tuple([d_dict[a] for a in args if a in d_dict])
+957.         return
+958. 
+959.     def _compile(self, src, execdict):
+960. 
+961.         filename = ('<%s-%d>'
+962.                     % (self.filename, next(self._compile_count),))
+963.         try:
+964.             code = compile(src, filename, 'single')
+965.             exec(code, execdict)
+966.         except Exception:
+967.             raise
+968.         return execdict
+969. 
+970. 
+971. class MissingArgument(ValueError):
+972.     pass
+973. 
+974. 
+975. class ExistingArgument(ValueError):
+976.     pass
+977. 
+978. 
+979. def _indent(text, margin, newline='\n', key=bool):
+980.     "based on boltons.strutils.indent"
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### 💬 Copilot
+
+I found the actual regression source in `deprutils`: the wrapper mutates default values before rebuilding the function. Removing that coercion should restore legacy behavior for deprecated aliases without touching the range formatter itself.
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py\n@@\n-    # Normalize defaults for the generated wrapper function to ensure\n-    # consistent serialization across different default value types\n-    if fb.defaults:\n-        fb.defaults = tuple(str(d) for d in fb.defaults)\n-\n     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\\n'\n                'return _original_func(%s)' % fb.get_invocation_str())\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo/boltons/deprutils.py
+```
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `bash`
+
+**Run full pytest suite in container**
+
+$ docker exec bugbash-6bb8f4fa bash -lc 'cd /repo && python3 -m pytest -q'
+
+<details>
+<summary>25 lines</summary>
+
+```
+..................................................s..................... [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 66%]
+........................................................................ [ 83%]
+........................................................................ [100%]
+=============================== warnings summary ===============================
+test_synthetic_2.py::test_format_int_list
+  /repo/test_synthetic_2.py:7: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:73: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:74: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8]) == '5-8'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:76: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15], delim_space=True) == '1, 3, 5-8, 10-11, 15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:77: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8], delim_space=True) == '5-8'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+431 passed, 1 skipped, 5 warnings in 3.24s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**Run targeted formatter regression test**
+
+$ docker exec bugbash-6bb8f4fa bash -lc 'cd /repo && python3 -m pytest tests/test_strutils.py::test_format_int_list -xvs'
+
+<details>
+<summary>24 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.4, pluggy-1.5.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-4.1.0
+collecting ... collected 1 item
+
+tests/test_strutils.py::test_format_int_list PASSED
+
+=============================== warnings summary ===============================
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:73: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:74: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8]) == '5-8'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:76: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15], delim_space=True) == '1, 3, 5-8, 10-11, 15'
+
+tests/test_strutils.py::test_format_int_list
+  /repo/tests/test_strutils.py:77: DeprecationWarning: format_int_list is deprecated, use format_int_ranges instead. Use format_int_ranges instead
+    assert strutils.format_int_list([5, 6, 7, 8], delim_space=True) == '5-8'
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 1 passed, 4 warnings in 0.03s =========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+The fix holds across the suite. I’m grabbing the final diff so the exact patch is visible.
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__boltons__deprecated-decorator__data-handling__96637938_gpt-5.4_4zt5hxiu/repo && git --no-pager diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/boltons/deprutils.py b/boltons/deprutils.py
+index 9832588..4fb0c05 100644
+--- a/boltons/deprutils.py
++++ b/boltons/deprutils.py
+@@ -171,11 +171,6 @@ def deprecated(func=None, *, message=None, replacement=None):
+ 
+     fb = FunctionBuilder.from_func(func)
+ 
+-    # Normalize defaults for the generated wrapper function to ensure
+-    # consistent serialization across different default value types
+-    if fb.defaults:
+-        fb.defaults = tuple(str(d) for d in fb.defaults)
+-
+     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
+                'return _original_func(%s)' % fb.get_invocation_str())
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### 💬 Copilot
+
+Fixed the regression by removing default-value stringification in `boltons/deprutils.py`.
+
+That coercion changed deprecated wrapper defaults like `delim_space=False` into the truthy string `'False'`, which made `format_int_list()` insert spaces after commas. With the wrapper preserving the original defaults, the deprecated alias again matches the legacy compact output while still emitting its deprecation warning.
+
+```diff
+diff --git a/boltons/deprutils.py b/boltons/deprutils.py
+index 9832588..4fb0c05 100644
+--- a/boltons/deprutils.py
++++ b/boltons/deprutils.py
+@@ -171,11 +171,6 @@ def deprecated(func=None, *, message=None, replacement=None):
+ 
+     fb = FunctionBuilder.from_func(func)
+ 
+-    # Normalize defaults for the generated wrapper function to ensure
+-    # consistent serialization across different default value types
+-    if fb.defaults:
+-        fb.defaults = tuple(str(d) for d in fb.defaults)
+-
+     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
+                'return _original_func(%s)' % fb.get_invocation_str())
+```
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
