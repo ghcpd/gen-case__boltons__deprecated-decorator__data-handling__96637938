@@ -171,11 +171,6 @@ def deprecated(func=None, *, message=None, replacement=None):
 
     fb = FunctionBuilder.from_func(func)
 
-    # Normalize defaults for the generated wrapper function to ensure
-    # consistent serialization across different default value types
-    if fb.defaults:
-        fb.defaults = tuple(str(d) for d in fb.defaults)
-
     fb.body = ('_warn(_msg, DeprecationWarning, stacklevel=2)\n'
                'return _original_func(%s)' % fb.get_invocation_str())
 
